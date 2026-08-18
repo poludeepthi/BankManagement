@@ -1,0 +1,15 @@
+SBI
+234
+varshini
+2345678901
+fixed
+10000
+Bank Name: SBI
+User ID: 234
+User Name: varshini
+Account Number: 2345678901
+Account Type: fixed
+Balance: 10000.0
+Bank Name: SBI, User Name: varshini, Account Number: 2345678901, Account Type: fixed, Balance: 10000.0
+11000
+Minimum balance is not maintained.

@@ -1,0 +1,15 @@
+union
+123
+deepthi
+1234567890
+saving
+5000
+Bank Name: union
+User ID: 123
+User Name: deepthi
+Account Number: 1234567890
+Account Type: saving
+Balance: 5000.0
+Bank Name: union, User Name: deepthi, Account Number: 1234567890, Account Type: saving, Balance: 5000.0
+4000
+Minimum balance is maintained.
