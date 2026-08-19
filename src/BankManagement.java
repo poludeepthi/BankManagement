@@ -48,6 +48,28 @@ class Bank {
         boolean result = balance >= minimumBalance;
         return result;
     }
+
+    boolean deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            return true;
+        }
+        return false;
+    }
+
+    boolean withdraw(double amount) {
+        if (amount > 0) {
+            if (balance >= amount) {
+                balance = balance - amount;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    double checkBalance() {
+        return balance;
+    }
 }
 
 public class BankManagement {
@@ -77,25 +99,78 @@ public class BankManagement {
                 accountType,
                 balance
         );
+        int choice;
 
-        bank.displayBankDetails();
+        do {
+            System.out.println("1. Display Complete Details");
+            System.out.println("2. Deposit Amount");
+            System.out.println("3. Withdraw Amount");
+            System.out.println("4. Check Balance");
+            System.out.println("5. Display Account Summary");
+            System.out.println("6. Check Minimum Balance");
+            System.out.println("0. Exit");
 
-        bank.displayUserDetails();
+            choice = scanner.nextInt();
 
-        bank.displayAccountDetails();
+            switch (choice) {
 
-        String accountSummary = bank.createAccountSummary();
-        System.out.println(accountSummary);
+                case 1:
+                    bank.displayBankDetails();
+                    bank.displayUserDetails();
+                    bank.displayAccountDetails();
+                    break;
+                case 2:
+                    double amount = scanner.nextDouble();
+                    boolean depositResult = bank.deposit(amount);
 
-        double minimumBalance = scanner.nextDouble();
+                    if (depositResult == true) {
+                        System.out.println("Amount deposited Successfully");
+                        System.out.println("Updated Balance: " + bank.checkBalance());
+                    } else {
+                        System.out.println("Amount is zero");
+                    }
+                    break;
 
-        boolean result = bank.hasMinimumBalance(minimumBalance);
+                case 3:
+                    double withdrawAmount = scanner.nextDouble();
+                    boolean withdrawResult = bank.withdraw(withdrawAmount);
 
-        if (result) {
-            System.out.println("Minimum balance is maintained.");
-        } else {
-            System.out.println("Minimum balance is not maintained.");
-        }
+                    if (withdrawResult == true) {
+                        System.out.println("Amount withdraw Successfully");
+                        System.out.println("Updated Balance: " + bank.checkBalance());
+                    } else {
+                        System.out.println("Insufficient Balance");
+                    }
+                    break;
+                case 4:
+                    double currentBalance = bank.checkBalance();
+                    System.out.println("Current Balance: " + currentBalance);
+                    break;
+
+                case 5:
+                    String accountSummary = bank.createAccountSummary();
+                    System.out.println(accountSummary);
+                    break;
+
+                case 6:
+                    double minimumBalance = scanner.nextDouble();
+                    boolean result = bank.hasMinimumBalance(minimumBalance);
+
+                    if (result == true) {
+                        System.out.println("Minimum balance is maintained.");
+                    } else {
+                        System.out.println("Minimum balance is not maintained.");
+                    }
+                    break;
+                case 0:
+                    System.out.println("Thank you for using the Bank Application.");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 0);
 
         scanner.close();
     }
